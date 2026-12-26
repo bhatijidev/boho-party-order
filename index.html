@@ -1,0 +1,901 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" id="metaTheme" content="#211812">
+<title>Boho Farms & Retreat — Party Order</title><link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg,#211812);color:var(--fg,#f7ead9)}
+:root{--acc:#c96f3b;--acc2:#7a8b5a;--card:rgba(255,255,255,.08);--mut:#d8c3a5;--line:rgba(255,255,255,.14);--inp:rgba(0,0,0,.25);--onacc:#ffffff;--glow:0 8px 22px rgba(201,111,59,.35)}
+/* Top notification (toast) — hamesha upar se aayega, colour party theme ka */
+#toasts{position:fixed;top:0;left:0;right:0;z-index:999;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px 0;pointer-events:none}
+.toast{pointer-events:auto;width:100%;max-width:560px;display:flex;gap:12px;align-items:flex-start;
+ background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);
+ border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:13px 15px;
+ box-shadow:0 14px 34px rgba(0,0,0,.45),var(--glow);cursor:pointer;
+ animation:toastIn .38s cubic-bezier(.2,.9,.25,1.15)}
+.toast.out{transition:all .3s;opacity:0;transform:translateY(-18px)}
+.toast .ic{font-size:24px;line-height:1.1}
+.toast .tt{font-weight:800;font-size:16px;line-height:1.3}
+.toast .ts{font-size:14px;opacity:.92;line-height:1.35;white-space:pre-line}
+.toast.err{background:linear-gradient(120deg,#b91c1c,#dc2626)}
+@keyframes toastIn{from{opacity:0;transform:translateY(-70px) scale(.97)}to{opacity:1;transform:none}}
+header{position:relative;overflow:hidden}
+.banner{position:relative;width:100%;height:190px;overflow:hidden;display:block;background:linear-gradient(120deg,var(--acc),var(--acc2),var(--acc));background-size:220% 220%;animation:bannerShift 7s ease infinite}
+.bannerArt,.bannerArt svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bannerImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.bannerTag{position:absolute;left:16px;bottom:14px;z-index:2;padding:7px 14px;border-radius:999px;
+ background:rgba(0,0,0,.45);color:#fff;font-weight:900;letter-spacing:.14em;font-size:13px;
+ border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px);text-transform:uppercase}
+.banner:after{content:"";position:absolute;inset:auto 0 0 0;height:64px;z-index:1;
+ background:linear-gradient(transparent,rgba(0,0,0,.38));pointer-events:none}
+@keyframes bannerShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes eqBounce{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+.eq{transform-origin:bottom;animation:eqBounce .7s ease-in-out infinite}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+.tw{animation:twinkle 1.6s ease-in-out infinite}
+.waveMove{animation:waveSlide 5s linear infinite}
+@media (prefers-reduced-motion:reduce){.eq,.floaty,.tw,.waveMove,.banner{animation:none}}
+.hwrap{padding:16px 18px 8px}.hwrap h1{margin:0;font-size:26px}.hwrap p{margin:4px 0;color:var(--mut)}
+.brandrow{display:flex;align-items:center;gap:14px}.brandlogo{width:62px;height:62px;object-fit:contain;background:#fbf3e4;border-radius:16px;padding:6px;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.35)}.invlogo{width:74px;height:74px;object-fit:contain;background:#fbf3e4;border-radius:14px;padding:6px}
+.brand{font-family:Georgia,'Times New Roman',serif;letter-spacing:.14em;font-size:21px;font-weight:700;color:var(--fg,#f3e2c7)}
+.brandsub{letter-spacing:.22em;font-size:11px;font-weight:700;color:var(--acc);margin-top:2px}
+.brandline{height:3px;width:64px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));margin:10px 0 12px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;position:sticky;top:0;background:var(--bg,#211812);z-index:5}
+nav button{flex:0 0 auto;border:0;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:700;background:var(--card);color:var(--fg,#fff);cursor:pointer}
+nav button.on{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);box-shadow:var(--glow)}
+main{padding:6px 14px 110px;max-width:900px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+h2{margin:6px 0 10px;font-size:20px}h3{margin:14px 0 8px;color:var(--mut);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{font-size:17px}.price{color:var(--acc);font-weight:800}.mut{color:var(--mut);font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:38px;height:38px;border-radius:12px;border:0;font-size:20px;font-weight:800;background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);cursor:pointer}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--inp);color:var(--fg,#fff);font-size:16px;margin:6px 0}
+label{font-size:14px;color:var(--mut)}input[type=checkbox]{accent-color:var(--acc)}select option{color:#17172a}::selection{background:var(--acc);color:var(--onacc)}
+.btn{box-shadow:var(--glow);display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:800;background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);cursor:pointer;margin:10px 0}
+.btn2{border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;background:var(--card);color:var(--fg,#fff);cursor:pointer;margin:4px 4px 4px 0}
+.btn2.green{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);border:0}.btn2.red{background:#dc2626;color:#fff}.btn2.amber{background:#d97706;color:#fff}
+.chip{display:inline-block;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800;background:var(--card);border:1px solid var(--line)}
+.chip.ready{background:#16a34a;color:#fff}.chip.prep{background:#d97706;color:#fff}.chip.pend{background:#dc2626;color:#fff}.chip.paid{background:#2563eb;color:#fff}
+.token{font-size:64px;font-weight:900;text-align:center;line-height:1.1;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bigToken{background:var(--card);border:2px solid var(--acc);box-shadow:var(--glow);border-radius:18px;padding:18px;text-align:center}
+.bigToken .n{font-size:52px;font-weight:900;color:var(--acc)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-size:16px}
+.chip.admin{background:linear-gradient(120deg,var(--acc),var(--acc2));color:var(--onacc);border:0}.chip.manager{background:var(--acc2);color:var(--onacc);border:0}.chip.guest{background:var(--card)}
+.chip.bad{background:#dc2626;color:#fff}.auditRow{padding:9px 0;border-bottom:1px solid var(--line)}
+.stat{font-size:28px;font-weight:900;color:var(--acc)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px;background:var(--bg,#211812);border-top:2px solid var(--acc);backdrop-filter:blur(8px);z-index:9}
+/* ===== Mobile CSS audit fix (v1.8): koi card/text/button side se cut nahi hoga =====
+   Invoice title, stats row, order buttons, chips, long naam/reason — sab wrap honge. */
+html,body{max-width:100%;overflow-x:clip}
+body{line-height:1.45;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+h1,h2,h3,p,b,span,div,summary,label{overflow-wrap:break-word}
+h2{line-height:1.3}.mut{line-height:1.45}
+.hwrap{padding:16px 16px 8px}.hwrap h1{font-size:clamp(22px,6vw,26px);line-height:1.25}
+.brandrow{min-width:0}.brandrow>div{min-width:0}
+.brand{font-size:clamp(18px,5.4vw,21px);line-height:1.3}
+.brandsub{line-height:1.5;letter-spacing:.16em}
+.banner{height:clamp(150px,44vw,190px)}
+.bannerTag{max-width:calc(100% - 28px);white-space:normal;line-height:1.35;left:14px;bottom:12px}
+nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;line-height:1.3}
+main{width:100%;padding:6px 14px calc(112px + env(safe-area-inset-bottom))}
+.card{max-width:100%;min-width:0}
+.item{min-width:0}
+.item>*{min-width:0}
+.item>div:first-child{flex:1 1 auto}
+.item>b,.item>.amount{flex:0 0 auto;margin-left:auto;text-align:right;white-space:nowrap;padding-top:2px}
+.item .qty{flex:0 0 auto}
+.qty b{min-width:22px;text-align:center}
+.price{white-space:nowrap}
+input,select,textarea{min-width:0;max-width:100%;font:inherit;line-height:1.4}
+.btn{white-space:normal;line-height:1.35;overflow-wrap:break-word}
+.btn2{max-width:100%;white-space:normal;line-height:1.35;overflow-wrap:break-word;
+ min-height:44px;vertical-align:top;text-align:center}
+.chip{max-width:100%;white-space:normal;line-height:1.35;margin:2px 2px 2px 0;vertical-align:top}
+.row{min-width:0}
+.row>*{flex:1 1 150px;min-width:0}
+.row>input,.row>select,.row>textarea{width:auto}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(118px,100%),1fr))}
+.bigToken{min-width:0;padding:16px 10px;overflow-wrap:break-word}
+.bigToken .n{font-size:clamp(40px,13vw,52px);line-height:1.15}
+.token{font-size:clamp(48px,16vw,64px)}
+.stat{font-size:clamp(22px,7vw,28px);line-height:1.25;overflow-wrap:break-word}
+details{min-width:0}summary{line-height:1.5;overflow-wrap:break-word}
+.auditRow{line-height:1.5;overflow-wrap:anywhere}
+.toast{min-width:0}.toast>div{min-width:0}
+.toast .ic{flex:0 0 auto}.toast .tt,.toast .ts{overflow-wrap:break-word}
+.cartbar{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+/* Invoice card — title/logo/total kabhi cut nahi */
+.invoice{overflow:hidden}
+.invhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.invhead>div{min-width:0;flex:1 1 180px}
+.invhead h2{margin:0;font-size:clamp(20px,5.6vw,24px)}
+.invhead .mut{margin:3px 0 0}
+.invlogo{flex:0 0 auto;display:block}
+.invoice .item>span{min-width:0;flex:1 1 auto}
+.invoice .total{font-size:18px;border-bottom:0}
+@media (max-width:480px){
+ .hwrap{padding:14px 14px 6px}
+ nav{padding:10px 12px}
+ main{padding-left:12px;padding-right:12px}
+ .card{padding:14px;border-radius:16px;margin:10px 0}
+ .brandlogo{width:54px;height:54px;border-radius:14px}
+ .invlogo{width:62px;height:62px}
+ .item{gap:10px;padding:11px 0}
+ .item b{font-size:16px}
+ .qty{gap:7px}.qty button{width:36px;height:36px}
+ .btn{padding:15px 12px;font-size:16px}
+ .btn2{padding:9px 12px;font-size:14px}
+ h2{font-size:19px}
+ .row{gap:8px}
+}
+@media (max-width:360px){
+ .brand{letter-spacing:.08em}
+ .brandsub{letter-spacing:.1em;font-size:10px}
+ .qty button{width:34px;height:34px}
+ .btn2{padding:8px 10px}
+ .chip{font-size:12px;padding:4px 9px}
+}
+@media print{nav,.cartbar,.noprint,#toasts,header{display:none}
+ body{background:#fff;color:#000}
+ main{max-width:none;padding:0}
+ .card{border-color:#ccc;background:#fff;color:#000;break-inside:avoid;margin:8px 0}
+ .mut{color:#444}.price{color:#000}}
+</style></head><body>
+<div id="toasts"></div>
+<header><div class="banner" id="banner"><div class="bannerArt" id="bannerArt"></div><img class="bannerImg" id="bannerImg" alt="" onerror="this.style.display='none'"><div class="bannerTag" id="bannerTag">🎉 Party</div></div>
+<div class="hwrap"><div class="brandrow"><img class="brandlogo" src="logo.png" alt="Boho Farms logo"><div><div class="brand">BOHO FARMS</div><div class="brandsub">&amp; RETREAT · AMBAMOLIYA, INDORE</div></div></div><div class="brandline"></div><h1 id="pname">Boho Sundowner</h1><p id="psub">Loading…</p></div></header>
+<nav id="tabs"></nav>
+<main id="view"></main>
+<div class="cartbar" id="cartbar" style="display:none"></div>
+<script src="localdb.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const THEMES={boho:{bg:'#211812',fg:'#f7ead9',acc:'#c96f3b',acc2:'#7a8b5a',mut:'#d8c3a5',card:'rgba(255,255,255,.08)',line:'rgba(247,234,217,.16)',inp:'rgba(0,0,0,.28)',onacc:'#ffffff'},
+'boho-light':{bg:'#f6ead8',fg:'#3a2a1c',acc:'#b85c2e',acc2:'#6f7f52',mut:'#7c6650',card:'rgba(255,255,255,.65)',line:'rgba(58,42,28,.18)',inp:'rgba(255,255,255,.85)',onacc:'#ffffff',glow:'0 8px 20px rgba(184,92,46,.28)'},
+neon:{bg:'#07071c',fg:'#ffffff',acc:'#e91e7f',acc2:'#7c3aed',mut:'#cfd2ff',card:'rgba(124,58,237,.16)',line:'rgba(233,30,127,.42)',inp:'rgba(255,255,255,.09)',onacc:'#ffffff',glow:'0 0 18px rgba(233,30,127,.65),0 0 42px rgba(124,58,237,.45)'},
+royal:{bg:'#1a1207',fg:'#fff7e6',acc:'#d4a017',acc2:'#8a5a00',mut:'#d8c9a3',card:'rgba(255,215,130,.08)',line:'rgba(212,160,23,.28)',inp:'rgba(0,0,0,.3)',onacc:'#1a1207',glow:'0 8px 24px rgba(212,160,23,.4)'},
+beach:{bg:'#04202e',fg:'#eafcff',acc:'#06b6d4',acc2:'#f59e0b',mut:'#a5d8e6',card:'rgba(255,255,255,.08)',line:'rgba(165,216,230,.22)',inp:'rgba(0,0,0,.28)',onacc:'#04202e',glow:'0 8px 24px rgba(6,182,212,.4)'},
+green:{bg:'#071a10',fg:'#ecfff3',acc:'#16a34a',acc2:'#65a30d',mut:'#a7c9b2',card:'rgba(255,255,255,.07)',line:'rgba(167,201,178,.2)',inp:'rgba(0,0,0,.3)',onacc:'#ffffff',glow:'0 8px 22px rgba(22,163,74,.35)'},
+red:{bg:'#1c0707',fg:'#fff1f1',acc:'#dc2626',acc2:'#f97316',mut:'#d8aaaa',card:'rgba(255,255,255,.07)',line:'rgba(216,170,170,.2)',inp:'rgba(0,0,0,.3)',onacc:'#ffffff',glow:'0 8px 22px rgba(220,38,38,.4)'},
+blue:{bg:'#071224',fg:'#eaf2ff',acc:'#2563eb',acc2:'#06b6d4',mut:'#a9bde0',card:'rgba(255,255,255,.07)',line:'rgba(169,189,224,.2)',inp:'rgba(0,0,0,.3)',onacc:'#ffffff',glow:'0 8px 22px rgba(37,99,235,.4)'},
+light:{bg:'#f6f6fb',fg:'#17172a',acc:'#ff2e88',acc2:'#7c3aed',mut:'#5a5a72',card:'rgba(255,255,255,.85)',line:'rgba(23,23,42,.14)',inp:'rgba(255,255,255,.95)',onacc:'#ffffff',glow:'0 8px 22px rgba(255,46,136,.3)'}};
+/* Banner party theme ke according — Boho photo/logo banner nahi.
+   DJ party = DJ banner, Wedding = wedding banner, aise hi har theme.
+   Built-in SVG art hai, isliye WiFi/LAN par bina internet ke bhi dikhega.
+   Admin custom banner/GIF link de to wahi upar dikhega (override). */
+const THEME_LABELS={boho:'🌅 Sundowner', 'boho-light':'🌅 Sundowner (Light)',
+ neon:'🎧 DJ Night', royal:'💍 Wedding', beach:'🏖 Beach / Pool',
+ green:'🌿 Garden', red:'🎂 Birthday / Party', blue:'💙 Pool / Corporate',
+ light:'🎈 Birthday (Light)'};
+const svgWrap=inner=>`<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img">${inner}</svg>`;
+const BANNER_ART={
+neon:()=>svgWrap(`
+ <defs><linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#07071c"/><stop offset=".55" stop-color="#2b0650"/>
+  <stop offset="1" stop-color="#12002e"/></linearGradient>
+ <linearGradient id="neq" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="#00e5ff"/><stop offset=".55" stop-color="#7c3aed"/>
+  <stop offset="1" stop-color="#ff2e88"/></linearGradient>
+ <radialGradient id="ndisco"><stop offset="0" stop-color="#fff"/>
+  <stop offset=".45" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></radialGradient></defs>
+ <rect width="900" height="300" fill="url(#nbg)"/>
+ <polygon points="450,18 60,300 300,300" fill="#ff2e88" opacity=".16"/>
+ <polygon points="450,18 600,300 860,300" fill="#00e5ff" opacity=".16"/>
+ <polygon points="450,18 370,300 540,300" fill="#7c3aed" opacity=".18"/>
+ ${[70,150,760,835,250,660].map((x,i)=>`<circle class="tw" cx="${x}" cy="${35+(i%3)*28}" r="${3+(i%2)*2}" fill="${i%2?'#00e5ff':'#ff7ac0'}" style="animation-delay:${i*.22}s"/>`).join('')}
+ <line x1="450" y1="0" x2="450" y2="42" stroke="#c4b5fd" stroke-width="3"/>
+ <g class="floaty"><circle cx="450" cy="92" r="52" fill="url(#ndisco)"/>
+ ${[-34,-17,0,17,34].map(d=>`<path d="M${450+d} 42 Q${450+d*1.25} 92 ${450+d} 142" fill="none" stroke="#2b0650" stroke-width="2" opacity=".55"/>`).join('')}
+ ${[58,76,92,108,126].map(y=>`<path d="M400 ${y} Q450 ${y+12} 500 ${y}" fill="none" stroke="#2b0650" stroke-width="2" opacity=".55"/>`).join('')}
+ <circle cx="428" cy="70" r="9" fill="#fff" opacity=".9"/></g>
+ <text x="205" y="105" font-size="54" fill="#ff2e88">♪</text>
+ <text x="665" y="125" font-size="64" fill="#00e5ff">♫</text>
+ <text x="300" y="70" font-size="34" fill="#c4b5fd">♪</text>
+ <text x="580" y="62" font-size="34" fill="#ff7ac0">♪</text>
+ ${Array.from({length:24},(_,i)=>{const h=45+((i*37)%105);
+  return `<rect class="eq" x="${28+i*36}" y="${300-h}" width="22" height="${h}" rx="7" fill="url(#neq)" opacity=".92" style="animation-delay:${(i%7)*.09}s;transform-origin:${39+i*36}px 300px"/>`;}).join('')}`),
+royal:()=>svgWrap(`
+ <defs><linearGradient id="rbg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3b0f1e"/><stop offset="1" stop-color="#1a1207"/></linearGradient>
+ <linearGradient id="rgold" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#d4a017"/>
+  <stop offset="1" stop-color="#fff3c4"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#rbg)"/>
+ <path d="M0 0 Q225 95 450 40 Q675 95 900 0 L900 0 L0 0Z" fill="#5c1630" opacity=".85"/>
+ <path d="M0 0 Q180 130 90 300 L0 300Z" fill="#6d1a38" opacity=".8"/>
+ <path d="M900 0 Q720 130 810 300 L900 300Z" fill="#6d1a38" opacity=".8"/>
+ <path d="M300 300 L300 150 Q300 45 450 45 Q600 45 600 150 L600 300" fill="none" stroke="url(#rgold)" stroke-width="10"/>
+ <path d="M330 300 L330 155 Q330 75 450 75 Q570 75 570 155 L570 300" fill="none" stroke="#d4a017" stroke-width="3" opacity=".65"/>
+ ${[300,345,405,450,495,555,600].map((x,i)=>`<g><circle cx="${x}" cy="${i===3?42:62+Math.abs(3-i)*22}" r="17" fill="${i%2?'#f9a8c9':'#fff1f2'}"/><circle cx="${x}" cy="${i===3?42:62+Math.abs(3-i)*22}" r="7" fill="#d4a017"/></g>`).join('')}
+ <g class="floaty"><circle cx="418" cy="185" r="47" fill="none" stroke="url(#rgold)" stroke-width="11"/>
+ <circle cx="485" cy="185" r="47" fill="none" stroke="url(#rgold)" stroke-width="11"/>
+ <polygon points="485,112 466,136 485,152 504,136" fill="#e0f2fe" stroke="#fff" stroke-width="2"/></g>
+ ${[150,220,680,750].map((x,i)=>`<circle class="tw" cx="${x}" cy="${80+i*38}" r="4" fill="#ffe9a8" style="animation-delay:${i*.3}s"/>`).join('')}
+ <ellipse cx="450" cy="302" rx="330" ry="34" fill="#d4a017" opacity=".16"/>`),
+beach:()=>svgWrap(`
+ <defs><linearGradient id="bbg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f59e0b"/><stop offset=".48" stop-color="#fb7185"/>
+  <stop offset=".72" stop-color="#0e7490"/><stop offset="1" stop-color="#04202e"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#bbg)"/>
+ <circle cx="450" cy="168" r="64" fill="#fff7cc"/><circle cx="450" cy="168" r="82" fill="#fde68a" opacity=".35"/>
+ <path d="M90 300 Q105 180 70 105" fill="none" stroke="#134e2a" stroke-width="17" stroke-linecap="round"/>
+ ${[-70,-35,0,35,70].map(a=>`<path d="M70 105 Q${70+a} ${52-Math.abs(a)/3} ${70+a*1.9} ${92+Math.abs(a)/2}" fill="none" stroke="#15803d" stroke-width="13" stroke-linecap="round"/>`).join('')}
+ <path d="M820 300 Q805 190 845 118" fill="none" stroke="#134e2a" stroke-width="15" stroke-linecap="round"/>
+ ${[-60,-25,10,45].map(a=>`<path d="M845 118 Q${845+a} ${70-Math.abs(a)/3} ${845+a*1.8} ${105+Math.abs(a)/2}" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>`).join('')}
+ <g class="waveMove" fill="none" stroke="#a5f3fc" stroke-width="7" stroke-linecap="round" opacity=".85">
+ ${[228,258,286].map(y=>`<path d="M-120 ${y} q30 -18 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>`).join('')}</g>
+ <g><polygon points="660,218 735,150 810,218" fill="#fff7ed"/><polygon points="735,150 772,218 698,218" fill="#fb7185"/>
+ <line x1="735" y1="150" x2="735" y2="272" stroke="#7c2d12" stroke-width="7"/></g>`),
+boho:()=>svgWrap(`
+ <defs><linearGradient id="sbg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f2b879"/><stop offset=".55" stop-color="#c96f3b"/>
+  <stop offset="1" stop-color="#4a2c1a"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#sbg)"/>
+ <path d="M315 300 L315 145 Q315 35 450 35 Q585 35 585 145 L585 300Z" fill="#f7ead9" opacity=".28"/>
+ <circle cx="450" cy="170" r="66" fill="#fff3d6"/><circle cx="450" cy="170" r="88" fill="#fde68a" opacity=".3"/>
+ <path d="M0 300 L0 225 Q220 165 430 228 Q650 288 900 215 L900 300Z" fill="#5f4630"/>
+ <path d="M0 300 L0 262 Q260 215 520 262 Q740 300 900 258 L900 300Z" fill="#2e2118"/>
+ ${[90,150,730,800].map(x=>`<path d="M${x} 300 q-8 -58 -30 -82 M${x} 300 q2 -66 18 -92 M${x} 300 q14 -52 42 -70" fill="none" stroke="#7a8b5a" stroke-width="7" stroke-linecap="round"/>`).join('')}
+ <circle class="tw" cx="190" cy="70" r="5" fill="#fff7cc"/><circle class="tw" cx="705" cy="58" r="5" fill="#fff7cc" style="animation-delay:.5s"/>`),
+green:()=>svgWrap(`
+ <defs><linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#14532d"/><stop offset="1" stop-color="#071a10"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#gbg)"/>
+ <circle cx="450" cy="128" r="58" fill="#fef9c3" opacity=".92"/>
+ ${Array.from({length:18},(_,i)=>{const x=25+i*50,y=300-((i*29)%70);
+  return `<path d="M${x} 300 Q${x-28} ${y-70} ${x-4} ${y-118} Q${x+34} ${y-62} ${x+12} 300Z" fill="${i%2?'#16a34a':'#65a30d'}" opacity=".88"/>`;}).join('')}
+ ${[130,260,640,770].map((x,i)=>`<g class="floaty" style="animation-delay:${i*.4}s"><circle cx="${x}" cy="${72+i*24}" r="16" fill="#f9a8c9"/><circle cx="${x}" cy="${72+i*24}" r="6" fill="#fef08a"/></g>`).join('')}`),
+red:()=>svgWrap(`
+ <defs><linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#450a0a"/><stop offset="1" stop-color="#7c2d12"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#pbg)"/>
+ ${[[170,105,'#ef4444'],[290,72,'#f59e0b'],[450,98,'#ec4899'],[615,70,'#f97316'],[740,108,'#dc2626']].map(([x,y,c],i)=>
+  `<g class="floaty" style="animation-delay:${i*.35}s"><ellipse cx="${x}" cy="${y}" rx="48" ry="60" fill="${c}"/>
+   <polygon points="${x-9},${y+58} ${x+9},${y+58} ${x},${y+76}" fill="${c}"/>
+   <path d="M${x} ${y+76} q-18 42 4 78 q18 34 -4 66" fill="none" stroke="#fecaca" stroke-width="3"/></g>`).join('')}
+ ${Array.from({length:42},(_,i)=>`<rect x="${(i*67)%900}" y="${(i*43)%270}" width="13" height="6" rx="3"
+   fill="${['#fbbf24','#f9a8c9','#fff','#fb923c'][i%4]}" transform="rotate(${(i*37)%160} ${(i*67)%900} ${(i*43)%270})" opacity=".9"/>`).join('')}`),
+blue:()=>svgWrap(`
+ <defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0ea5e9"/><stop offset=".62" stop-color="#075985"/>
+  <stop offset="1" stop-color="#071224"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#wbg)"/>
+ <circle cx="735" cy="66" r="42" fill="#fef9c3"/>
+ <g class="waveMove" fill="none" stroke="#bae6fd" stroke-width="8" stroke-linecap="round">
+ ${[150,192,234,274].map(y=>`<path d="M-120 ${y} q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>`).join('')}</g>
+ <g class="floaty"><circle cx="300" cy="150" r="54" fill="#fff"/><circle cx="300" cy="150" r="54" fill="none" stroke="#ef4444" stroke-width="24" stroke-dasharray="42 42"/><circle cx="300" cy="150" r="30" fill="#075985"/></g>`),
+light:()=>svgWrap(`
+ <defs><linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#fdf2f8"/><stop offset="1" stop-color="#ede9fe"/></linearGradient></defs>
+ <rect width="900" height="300" fill="url(#lbg)"/>
+ ${[[175,108,'#ff2e88'],[320,74,'#7c3aed'],[470,104,'#06b6d4'],[625,72,'#f59e0b'],[755,112,'#ec4899']].map(([x,y,c],i)=>
+  `<g class="floaty" style="animation-delay:${i*.35}s"><ellipse cx="${x}" cy="${y}" rx="47" ry="59" fill="${c}"/>
+   <path d="M${x} ${y+62} q-16 40 3 74 q16 32 -3 62" fill="none" stroke="#7c3aed" stroke-width="3"/></g>`).join('')}
+ ${Array.from({length:38},(_,i)=>`<circle cx="${(i*79)%900}" cy="${(i*47)%280}" r="${4+(i%3)*2}"
+   fill="${['#ff2e88','#7c3aed','#06b6d4','#f59e0b'][i%4]}" opacity=".75"/>`).join('')}`)};
+BANNER_ART['boho-light']=BANNER_ART.boho;
+let bannerKey='';
+function renderBanner(){
+ if(!S||!S.party)return;
+ const theme=S.party.theme||'boho', custom=(S.party.banner||'').trim();
+ const key=theme+'|'+custom; if(key===bannerKey)return; bannerKey=key;
+ $('#bannerArt').innerHTML=(BANNER_ART[theme]||BANNER_ART.boho)();
+ $('#bannerTag').textContent=THEME_LABELS[theme]||'🎉 Party';
+ const img=$('#bannerImg');
+ if(custom){img.src=custom;img.style.display='block';}
+ else{img.removeAttribute('src');img.style.display='none';}
+}
+let S=null, tab=(()=>{const t=(new URLSearchParams(location.search).get('tab')||'guest').toLowerCase();return {guest:'guest',order:'guest',display:'display',dept:'dept',department:'dept',manager:'manager',cash:'manager',admin:'admin'}[t]||'guest';})(), cart={}, token=localStorage.getItem('token')||'',
+ code=(new URLSearchParams(location.search).get('p')||localStorage.getItem('code')||'').toUpperCase(),
+ myOrders=JSON.parse(localStorage.getItem('myOrders')||'[]'), deptSel='', invoiceHtml='',
+ orderKeys=JSON.parse(localStorage.getItem('orderKeys')||'{}'),
+ guestDetails={name:'',phone:'',table_no:'',pay_method:'UPI'}, draftParty='';
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,body){const ctl=new AbortController();
+ const tm=setTimeout(()=>ctl.abort(),10000);
+ try{const r=await fetch(path,{method:body?'POST':'GET',signal:ctl.signal,
+  headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  return await r.json();}
+ catch(e){return {ok:false,network:true,error:'Something went wrong — please try again'};}
+ finally{clearTimeout(tm);}}
+/* ===== Top notification (toast) — upar se slide hokar aata hai, colour party theme ka ===== */
+function toast(title,sub,icon,ms){
+ const box=$('#toasts'); if(!box)return;
+ while(box.children.length>=3)box.firstChild.remove();
+ const d=document.createElement('div'); d.className='toast';
+ d.innerHTML=`<div class="ic">${icon||'🔔'}</div><div><div class="tt">${esc(title)}</div>`+
+  (sub?`<div class="ts">${esc(sub)}</div>`:'')+'</div>';
+ d.onclick=()=>dismiss(d); box.appendChild(d);
+ setTimeout(()=>dismiss(d),ms||5500);
+ function dismiss(el){ if(!el.parentNode)return; el.classList.add('out');
+  setTimeout(()=>el.remove(),320); }
+}
+function toastErr(msg){ const box=$('#toasts'); if(!box)return;
+ const d=document.createElement('div'); d.className='toast err';
+ d.innerHTML=`<div class="ic">⚠️</div><div><div class="tt">${esc(msg)}</div></div>`;
+ d.onclick=()=>d.remove(); box.appendChild(d); setTimeout(()=>d.remove(),5000); }
+let audioCtx=null;
+function ding(){ try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  [880,1174,880].forEach((f,i)=>{ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+   const t=audioCtx.currentTime+i*.22; o.frequency.value=f;
+   g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+.3);
+   o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+.32); });
+ }catch(e){} if(navigator.vibrate)navigator.vibrate([220,110,220,110,340]); }
+/* Guest ka order READY/DONE — toast + sound + vibration + (app me) Android notification.
+   Ek order ke liye ek status par sirf ek baar, page band karke kholo tab bhi miss nahi hoga. */
+let notifiedOrders={}; try{notifiedOrders=JSON.parse(localStorage.getItem('notifiedOrders')||'{}');}catch(e){}
+function notifyMyOrder(o){
+ const done=o.status==='DONE';
+ const title=done?'🎉 Your order is complete — Token '+o.token:'✅ Your order is ready — Token '+o.token;
+ const sub=done?'Thank you! Enjoy your party. 🎉':'Please collect it from the counter.'+(o.table_no?' Table '+o.table_no:'');
+ toast(title,sub,done?'🎉':'✅',14000); ding();
+ try{ if(window.AndroidNotify)AndroidNotify.notify(title,sub,(S&&S.party&&S.party.theme)||'boho'); }catch(e){}
+ try{ if(window.Notification&&Notification.permission==='granted'&&document.hidden)
+   new Notification(title,{body:sub,icon:'logo.png',tag:'order-'+o.id}); }catch(e){}
+ try{ const old=document.title; let n=0;
+   const iv=setInterval(()=>{document.title=(n++%2?'🔔 '+title:old); if(n>7){clearInterval(iv);document.title=old;}},700);
+ }catch(e){}
+}
+function askNotifyPermission(){
+ try{ if(window.AndroidNotify&&AndroidNotify.requestPermission)AndroidNotify.requestPermission(); }catch(e){}
+ try{ if(window.Notification&&Notification.permission==='default')Notification.requestPermission(); }catch(e){}
+}
+/* Poll par naye order / payment / refund pakdo aur upar notification dikhao */
+let prevSnap=null, prevPartyId=null;
+function detectEvents(){
+ if(!S||!S.party)return;
+ const snap={orders:{},pays:{},mine:{},ready:{}};
+ for(const o of (S.orders||[]))snap.orders[o.id]=o;
+ for(const p of (S.payments||[]))snap.pays[p.id]=p;
+ for(const o of (S.my_orders||[]))snap.mine[o.id]=o;
+ for(const o of (S.display_orders||[]))if(o.status==='READY')snap.ready[o.token]=o;
+ const first=prevSnap===null||prevPartyId!==S.party.id;
+ if(!first){
+  // Staff (Department / Manager / Admin): naya order
+  if(S.is_staff)for(const id in snap.orders)if(!prevSnap.orders[id]){
+   const o=snap.orders[id];
+   toast('🛒 New order — Token '+o.token+' · '+money(o.total),
+    o.name+(o.table_no?' · Table '+o.table_no:'')+' · '+o.pay_method+' · '+
+    o.items.map(i=>i.name+' ×'+i.qty).join(', '),'🛒'); ding(); }
+  // Staff: payment / refund entry
+  if(S.is_staff)for(const id in snap.pays)if(!prevSnap.pays[id]){
+   const p=snap.pays[id], o=snap.orders[p.order_id];
+   if(p.type==='REFUND')toast('↩️ Refund — '+money(p.amount),
+    (o?'Token '+o.token+' '+o.name+' · ':'')+p.method+(p.reason?' · Reason: '+p.reason:''),'↩️');
+   else toast('💵 Payment received — '+money(p.amount),
+    (o?'Token '+o.token+' '+o.name+' · ':'')+p.method,'💵');
+   ding(); }
+  // Guest: payment confirm (sirf badlav par)
+  for(const id in snap.mine){ const o=snap.mine[id], old=prevSnap.mine[id]; if(!old)continue;
+   if(o.pay_status==='PAID'&&old.pay_status!=='PAID')
+    toast('💵 Payment confirmed — Token '+o.token,money(o.total)+' received. Thank you!','💵'); }
+  // Display board: naya ready token
+  if(tab==='display')for(const t in snap.ready)if(!prevSnap.ready[t]){
+   toast('✅ Ready — Token '+t,(snap.ready[t].first_name||'')+
+    (snap.ready[t].table_no?' · Table '+snap.ready[t].table_no:''),'✅',8000); ding(); }
+ }
+ // Guest: apna order READY / complete (DONE) — first load par bhi, agar beech me ready ho gaya tha
+ for(const id in snap.mine){ const o=snap.mine[id];
+  if((o.status==='READY'||o.status==='DONE')&&notifiedOrders[id]!==o.status){
+   const fresh=!o.created||(Date.now()-o.created)<12*3600*1000;
+   notifiedOrders[id]=o.status;
+   try{localStorage.setItem('notifiedOrders',JSON.stringify(notifiedOrders));}catch(e){}
+   if(fresh)notifyMyOrder(o); } }
+ prevSnap=snap; prevPartyId=S.party.id;
+}
+let adminDirty=false;
+document.addEventListener('input',e=>{if(tab==='admin')adminDirty=true;});
+document.addEventListener('change',e=>{if(tab==='admin')adminDirty=true;});
+async function load(fromPoll){
+ const q=new URLSearchParams({code,token,mine:myOrders.join(',')});
+ const st=await api('/api/state?'+q);
+ if(st.network){$('#psub').textContent='Could not load — please refresh the page';
+  if(getPending())sendPending(false); return;}
+ S=st;
+ if(S.party){code=S.party.code;localStorage.setItem('code',code);
+  const t=THEMES[S.party.theme]||THEMES.boho;
+  for(const k in t)document.documentElement.style.setProperty('--'+k,t[k]);
+  const mt=$('#metaTheme'); if(mt)mt.setAttribute('content',t.bg);
+  document.body.style.background=t.bg; document.body.style.color=t.fg;
+  $('#pname').textContent=S.party.name;
+  $('#psub').textContent='Code: '+S.party.code+' · '+(S.party.status==='OPEN'?'Ordering is open':'⛔ Party is closed')+
+   (S.party.pay_first?' · Pay first, then token':' · Order first, pay later');
+  renderBanner();
+ }
+ restoreDraft();
+ detectEvents();
+ if(getPending())sendPending(false);
+ renderTabs();
+ // Admin form bhar raha ho to poll par page dobara mat banao (typed data udega);
+ // notification phir bhi upar aayega.
+ const ae=document.activeElement;
+ const typing=ae&&['INPUT','SELECT','TEXTAREA'].includes(ae.tagName);
+ if(fromPoll&&(typing||(tab==='admin'&&adminDirty)))return;
+ if(!fromPoll)adminDirty=false;
+ // Guest ke bhare hue naam/table poll par na udein
+ const keep={}; for(const id of ['gname','gphone','gtable','gpay']){
+  const el=document.getElementById(id); if(el)keep[id]=el.value; }
+ render();
+ for(const id in keep){ const el=document.getElementById(id); if(el)el.value=keep[id]; }
+}
+
+/* ===== Order recovery: phone band / network gaya to order khoye nahi, duplicate na bane =====
+   Draft (cart+details) har party ke liye localStorage me; order bhejne se pehle
+   pendingOrder (idempotency key ke saath) save; page khulte hi / network aate hi
+   wahi key se retry — server purana order hi wapas dega, naya token nahi banega. */
+function newClientKey(){return 'ck-'+Date.now().toString(36)+'-'+
+ Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);}
+function getPending(){try{return JSON.parse(localStorage.getItem('pendingOrder')||'null');}catch(e){return null;}}
+function setPending(x){if(x)localStorage.setItem('pendingOrder',JSON.stringify(x));
+ else localStorage.removeItem('pendingOrder');}
+function saveDraft(){
+ if(!code)return;
+ const g=id=>{const el=document.getElementById(id);return el?el.value:null;};
+ if(g('gname')!==null)guestDetails={name:g('gname'),phone:g('gphone'),
+  table_no:g('gtable'),pay_method:g('gpay')};
+ localStorage.setItem('draft_'+code,JSON.stringify({cart,details:guestDetails,updated:Date.now()}));
+}
+function restoreDraft(){
+ if(!code||draftParty===code)return;
+ draftParty=code;
+ try{const d=JSON.parse(localStorage.getItem('draft_'+code)||'null');
+  if(d){cart=d.cart||{}; if(d.details)guestDetails=d.details; return;}
+ }catch(e){}
+ cart={};
+}
+function switchParty(c){saveDraft();code=(c||'').trim().toUpperCase();draftParty='';load();}
+document.addEventListener('input',e=>{
+ if(['gname','gphone','gtable'].includes(e.target.id))saveDraft();});
+document.addEventListener('change',e=>{if(e.target.id==='gpay')saveDraft();});
+let sendingOrder=false,lastRetry=0;
+async function sendPending(manual){
+ const pend=getPending(); if(!pend||sendingOrder)return;
+ if(pend.blocked&&!manual)return;
+ if(!manual&&Date.now()-lastRetry<6000)return;
+ lastRetry=Date.now(); sendingOrder=true;
+ try{
+  const r=await api('/api/order',pend.payload);
+  if(r.network)throw new Error('network');
+  if(!r.ok){ pend.blocked=true; pend.error=r.error; setPending(pend);
+   toastErr(r.error+' — order is saved on this phone. Show it to the manager.');
+   sendingOrder=false; render(); return; }
+  setPending(null);
+  if(!myOrders.includes(r.order_id))myOrders.push(r.order_id);
+  localStorage.setItem('myOrders',JSON.stringify(myOrders));
+  orderKeys[r.order_id]=pend.payload.client_key;
+  localStorage.setItem('orderKeys',JSON.stringify(orderKeys));
+  if(code===pend.payload.code){cart={};saveDraft();}
+  askNotifyPermission(); toast((pend.tries>0?'✅ Order synced! Token ':'✅ Order placed! Token ')+r.token+' · '+money(r.total),
+   r.pay_status==='PAID'?'Payment is confirmed. Show token '+r.token+' at the counter.':
+   (r.pay_first?'Please pay, then show token '+r.token+' at the counter.':'Payment is due later.'),
+   '✅',11000); ding();
+  sendingOrder=false; load();
+ }catch(e){ // network gaya / phone band tha — pending save hai, baad me khud retry hoga
+  pend.tries=(pend.tries||0)+1; setPending(pend); sendingOrder=false;
+  if(manual)toastErr('No connection to host — order is saved on this phone and will sync automatically. Do not order again.');
+  render();
+ }
+}
+function retryPending(){const p=getPending();if(p){p.blocked=false;setPending(p);}sendPending(true);}
+function discardPending(){
+ if(!confirm('Discard the saved order on this phone? If it already reached the host, the order exists there — ask the manager first.'))return;
+ setPending(null);render();
+}
+async function payClaim(id,method){
+ if(!confirm('Tell the manager you have paid via '+method+'? They will verify and confirm.'))return;
+ try{const r=await api('/api/pay-claim',{order_id:id,client_key:orderKeys[id]||'',method});
+  if(!r.ok)return toastErr(r.error);
+  toast(r.already_paid?'✅ Payment already confirmed':'⏳ Manager ko bata diya',
+   r.already_paid?'':'Payment verify hote hi yahan PAID dikhega. Token manager ko dikha do.','💵',9000);
+  load();
+ }catch(e){toastErr('Could not sync — please try again.');}
+}
+window.addEventListener('online',()=>sendPending(false));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sendPending(false);});
+function pendingBanner(){
+ const pend=getPending(); if(!pend)return '';
+ const items=(pend.payload.items||[]).length;
+ return `<div class="card" style="border:2px solid var(--acc)"><h2>⏳ Order sync pending</h2>
+ <p class="mut">Your order (${items} item type, party ${esc(pend.payload.code)}) is saved on this phone.
+ ${pend.blocked?('Host said: <b>'+esc(pend.error||'')+'</b> — show this to the manager, especially if you already paid.')
+  :'Connection aate hi khud host ko chala jayega aur token milega. <b>Do not place the order again</b> — duplicate nahi banega.'}</p>
+ <button class="btn2 green" onclick="retryPending()">🔄 Retry now</button>
+ <button class="btn2 red" onclick="discardPending()">Discard saved order</button></div>`;
+}
+function renderTabs(){
+ const tabs=[['guest','🛒 Order'],['display','📺 Display'],['dept','👨‍🍳 Department'],
+  ['manager','💵 Cash / Manager'],['admin','🛠 Admin']];
+ $('#tabs').innerHTML=tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('');
+}
+function setTab(k){tab=k;invoiceHtml='';adminDirty=false;renderTabs();render();}
+function partySwitch(){
+ if(!S||!S.parties.length)return '';
+ return `<div class="card"><label>Choose party / enter code</label><div class="row">
+ <select onchange="switchParty(this.value)">${S.parties.map(p=>
+  `<option value="${esc(p.code)}" ${S.party&&p.code===S.party.code?'selected':''}>${esc(p.name)} [${esc(p.code)}] ${p.status}</option>`).join('')}</select>
+ <input id="codeIn" placeholder="Party code" value="${esc(code)}">
+ </div><button class="btn2" onclick="switchParty(document.getElementById('codeIn').value)">Open with code</button></div>`;
+}
+function render(){
+ const v=$('#view'); $('#cartbar').style.display='none';
+ if(!S||!S.party){v.innerHTML=partySwitch()+'<div class="card">No party yet. Create one from Admin.</div>';return;}
+ if(tab==='guest')return renderGuest(v);
+ if(tab==='display')return renderDisplay(v);
+ if(tab==='dept')return renderDept(v);
+ if(tab==='manager')return renderManager(v);
+ if(tab==='admin')return renderAdmin(v);
+}
+function cartTotal(){let t=0,n=0;for(const id in cart){const m=S.menu.find(x=>x.id==id);
+ if(m){t+=m.price*cart[id];n+=cart[id];}}return{t,n};}
+function renderGuest(v){
+ const closed=S.party.status!=='OPEN';
+ let h=partySwitch()+pendingBanner();
+ if(closed)h+='<div class="card"><h2>⛔ This party is closed</h2><p class="mut">Ordering is no longer possible.</p></div>';
+ for(const d of S.departments){
+  const items=S.menu.filter(m=>m.dept_id===d.id&&m.available);
+  if(!items.length)continue;
+  h+=`<div class="card"><h2>${esc(d.name)}</h2>`+items.map(m=>`
+   <div class="item"><div><b>${esc(m.name)}</b><div class="mut">${esc(m.descr||'')}</div>
+   <span class="price">${money(m.price)}</span></div>
+   <div class="qty"><button onclick="chg(${m.id},-1)">−</button><b>${cart[m.id]||0}</b>
+   <button onclick="chg(${m.id},1)">+</button></div></div>`).join('')+'</div>';
+ }
+ h+=`<div class="card"><h2>Your details</h2>
+  <label>Name *</label><input id="gname" placeholder="Your name" value="${esc(guestDetails.name||'')}">
+  <label>Phone</label><input id="gphone" inputmode="tel" placeholder="Mobile number" value="${esc(guestDetails.phone||'')}">
+  <label>Table number</label><input id="gtable" placeholder="e.g. T5" value="${esc(guestDetails.table_no||'')}">
+  <label>Payment</label><select id="gpay">${['UPI','CASH','CARD'].map(m=>`<option ${guestDetails.pay_method===m?'selected':''}>${m}</option>`).join('')}</select>
+  <p class="mut">${S.party.pay_first?'You get your token number after payment. Show the token at the counter.':'Payment is due after ordering.'}</p>
+  <button class="btn" ${closed?'disabled':''} onclick="placeOrder()">Place Order</button></div>`;
+ if(S.my_orders&&S.my_orders.length){
+  h+='<div class="card"><h2>My orders</h2>'+S.my_orders.slice().reverse().map(o=>`
+   <div class="item"><div><b>Token ${o.token}</b> <span class="chip ${o.status==='READY'?'ready':o.status==='PREPARING'?'prep':''}">${o.status}</span>
+   <span class="chip ${o.pay_status==='PAID'?'paid':'pend'}">${o.pay_status}</span>
+   ${o.pay_status!=='PAID'&&o.pay_claim?'<span class="chip prep">⏳ Payment verifying</span>':''}
+   <div class="mut">${o.items.map(i=>esc(i.name)+' ×'+i.qty).join(', ')}</div>
+   ${o.pay_status!=='PAID'&&!o.pay_claim&&o.status!=='CANCELLED'?`<button class="btn2 green" onclick="payClaim(${o.id},'${esc(o.pay_method)}')">✅ I have paid (${esc(o.pay_method)})</button>`:''}
+   </div>
+   <b class="amount">${money(o.total)}</b></div>`).join('')+'</div>';
+ }
+ v.innerHTML=h;
+ const {t,n}=cartTotal();
+ if(n>0&&!closed){const c=$('#cartbar');c.style.display='block';
+  c.innerHTML=`<button class="btn" style="margin:0" onclick="placeOrder()">${n} item · ${money(t)} — Place Order</button>`;}
+}
+function chg(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];saveDraft();render();}
+async function placeOrder(){
+ if(sendingOrder)return;
+ if(getPending()){toastErr('Pehla order abhi sync ho raha hai — dobara order mat karo, token wahi milega.');
+  retryPending();return;}
+ const items=Object.keys(cart).map(id=>({menu_id:+id,qty:cart[id]}));
+ if(!items.length)return toastErr('Please choose something from the menu');
+ const name=$('#gname').value.trim(); if(!name)return toastErr('Please enter your name');
+ saveDraft();
+ // Order pehle phone me save (idempotency key ke saath), phir bhejo —
+ // beech me phone band/network gaya to reopen par wahi order sync hoga.
+ setPending({payload:{code,name,phone:$('#gphone').value,table_no:$('#gtable').value,
+  pay_method:$('#gpay').value,items,client_key:newClientKey()},
+  created:Date.now(),tries:0});
+ sendPending(true);
+}
+function renderDisplay(v){
+ const ready=S.display_orders.filter(o=>o.status==='READY');
+ const prep=S.display_orders.filter(o=>o.status==='PREPARING'||o.status==='NEW');
+ v.innerHTML=partySwitch()+`
+ <div class="card"><h2>✅ READY — please collect</h2><div class="grid">
+ ${ready.length?ready.map(o=>`<div class="bigToken"><div class="n">${o.token}</div>
+  <div>${esc(o.first_name||'')} ${o.table_no?'· '+esc(o.table_no):''}</div></div>`).join(''):'<p class="mut">Nothing ready yet</p>'}
+ </div></div>
+ <div class="card"><h2>👨‍🍳 Preparing</h2><div class="grid">
+ ${prep.map(o=>`<div class="bigToken"><div class="n">${o.token}</div>
+  <div>${esc(o.first_name||'')} ${o.table_no?'· '+esc(o.table_no):''}</div></div>`).join('')}
+ </div></div>`;
+}
+function pinGate(v,title){
+ v.innerHTML=partySwitch()+`<div class="card"><h2>${title}</h2>
+ <label>Staff PIN (shown on the host phone)</label>
+ <input id="pinIn" inputmode="numeric" type="password" placeholder="PIN"
+  onkeydown="if(event.key==='Enter')doLogin()">
+ <button class="btn" onclick="doLogin()">Open</button>
+ <p class="mut">🔐 5 wrong PIN attempts = 60-second lock. Logins are visible to Admin in the audit log.</p></div>`;
+}
+async function doLogin(){
+ const pin=document.getElementById('pinIn').value.trim();
+ const r=await api('/api/login',{pin});
+ if(!r.ok)return toastErr(r.error);
+ token=r.token;localStorage.setItem('token',token);localStorage.removeItem('pin');
+ toast('✅ Logged in ('+r.role+')','','🔐');load();
+}
+async function doLogout(){
+ await api('/api/logout',{token});
+ token='';localStorage.removeItem('token');toast('Logged out','','🚪');load();
+}
+function securityCard(){
+ const sec=S.security||{};
+ return `<div class="card"><h2>🔐 PIN & Data Security (Admin only)</h2>
+ <p>${sec.chain_ok?'<span class="chip ready">✅ Audit chain OK</span>':'<span class="chip bad">⚠️ Audit chain BROKEN at #'+sec.chain_broken_id+'</span>'}
+ <span class="mut">${sec.chain_checked||0} entries checked · ${sec.active_sessions||0} active login</span></p>
+ <p class="mut">PINs are hashed, guest phone & refund reasons are encrypted on the host phone.
+ Every payment, refund (with reason), cancel and login is recorded — nothing can be hidden or quietly changed.</p>
+ <h3>Manager PIN</h3>
+ <p class="mut">Current: ${sec.manager_pin?'<b>'+esc(sec.manager_pin)+'</b> (auto-generated)':'set by Admin (not shown)'}</p>
+ <div class="row"><input id="mgrPin" inputmode="numeric" type="password" placeholder="New Manager PIN (4-8 digits)">
+ <button class="btn2 green" onclick="setPin('manager')">Set Manager PIN</button>
+ <button class="btn2 amber" onclick="resetPin('manager')">Reset (auto-generate)</button></div>
+ <h3>Admin PIN</h3>
+ <p class="mut">${sec.admin_pin_set_by_admin?'Set by Admin (not shown anywhere).':'Auto-generated — shown on host phone. Change it to your own PIN.'}</p>
+ <div class="row"><input id="curPin" inputmode="numeric" type="password" placeholder="Current Admin PIN">
+ <input id="admPin" inputmode="numeric" type="password" placeholder="New Admin PIN (4-8 digits)"></div>
+ <button class="btn2 green" onclick="setPin('admin')">Change Admin PIN</button>
+ <p class="mut">Changing a PIN logs out that role everywhere immediately.</p>
+ ${(sec.security_events&&sec.security_events.length)?'<h3>Security events</h3>'+sec.security_events.slice(0,15).map(a=>
+  `<div class="auditRow">${actorChip(a.actor)} <span class="chip ${a.action==='LOGIN_FAIL'?'bad':''}">${esc(a.action)}</span>
+   <span class="mut">${esc(a.details||'')}</span>
+   <div class="mut">${new Date(a.created).toLocaleString('en-IN')}</div></div>`).join(''):''}
+ </div>`;
+}
+async function setPin(target){
+ const body={token,target,action:'set',
+  new_pin:document.getElementById(target==='manager'?'mgrPin':'admPin').value.trim()};
+ if(target==='admin')body.current_pin=document.getElementById('curPin').value.trim();
+ const r=await api('/api/admin/pin',body);
+ if(!r.ok)return toastErr(r.error);
+ if(target==='admin'){token='';localStorage.removeItem('token');
+  toast('✅ Admin PIN changed','Please log in again with the new PIN.','🔐',9000);}
+ else toast('✅ Manager PIN changed','Manager is logged out everywhere.','🔐');
+ load();
+}
+async function resetPin(target){
+ if(!confirm('Generate a new Manager PIN? Old PIN will stop working immediately.'))return;
+ const r=await api('/api/admin/pin',{token,target,action:'reset'});
+ if(!r.ok)return toastErr(r.error);
+ toast('✅ New Manager PIN: '+r.new_pin,'Give it only to the manager. It also shows on the host phone.','🔐',12000);
+ load();
+}
+function logoutBar(){
+ return `<div class="card"><span class="chip ${S.is_admin?'admin':'manager'}">${S.is_admin?'ADMIN':'MANAGER'} login</span>
+ <button class="btn2 red" onclick="doLogout()">🚪 Logout</button></div>`;
+}
+function renderDept(v){
+ if(!S.is_staff)return pinGate(v,'👨‍🍳 Department');
+ if(!deptSel&&S.departments.length)deptSel=S.departments[0].name;
+ let h=partySwitch()+logoutBar()+`<div class="card"><label>Department</label>
+ <select onchange="deptSel=this.value;render()">${S.departments.map(d=>
+  `<option ${d.name===deptSel?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div>`;
+ const tickets=[];
+ for(const o of S.orders){ if(o.status==='CANCELLED'||o.status==='DONE')continue;
+  const its=o.items.filter(i=>i.dept_name===deptSel&&i.status!=='DONE');
+  if(its.length)tickets.push({o,its}); }
+ h+='<div class="card"><h2>'+esc(deptSel)+' tickets ('+tickets.length+')</h2>'+
+  (tickets.length?tickets.map(({o,its})=>`<div class="item" style="align-items:flex-start">
+   <div><b>Token ${o.token}</b> <span class="chip ${o.pay_status==='PAID'?'paid':'pend'}">${o.pay_status}</span>
+   <div class="mut">${esc(o.name)} ${o.table_no?'· Table '+esc(o.table_no):''}</div>
+   ${its.map(i=>`<div style="margin:8px 0"><b>${esc(i.name)} ×${i.qty}</b>
+    <span class="chip ${i.status==='READY'?'ready':i.status==='PREPARING'?'prep':''}">${i.status}</span><br>
+    <button class="btn2 amber" onclick="itemSt(${i.id},'PREPARING')">Preparing</button>
+    <button class="btn2 green" onclick="itemSt(${i.id},'READY')">Ready</button>
+    <button class="btn2" onclick="itemSt(${i.id},'DONE')">Served</button></div>`).join('')}
+   </div></div>`).join(''):'<p class="mut">No tickets 🎉</p>')+'</div>';
+ v.innerHTML=h;
+}
+async function itemSt(id,st){const r=await api('/api/item-status',{token,item_id:id,status:st});
+ if(!r.ok)toastErr(r.error);load();}
+function orderCard(o,admin){
+ return `<div class="item" style="align-items:flex-start"><div>
+ <b>Token ${o.token}</b> <span class="chip ${o.status==='READY'?'ready':o.status==='PREPARING'?'prep':''}">${o.status}</span>
+ <span class="chip ${o.pay_status==='PAID'?'paid':o.pay_status==='REFUNDED'?'':'pend'}">${o.pay_status}</span>
+ ${o.pay_claim&&o.pay_status!=='PAID'?`<span class="chip prep">⚠️ Guest says PAID (${esc(o.pay_claim_method||o.pay_method)}) — verify</span>`:''}
+ <div class="mut">${esc(o.name)} ${o.phone?'· '+esc(o.phone):''} ${o.table_no?'· Table '+esc(o.table_no):''} · ${esc(o.pay_method)}</div>
+ <div class="mut">${o.items.map(i=>esc(i.name)+' ×'+i.qty+' ('+esc(i.dept_name)+')').join(', ')}</div>
+ <div>
+ ${o.pay_status!=='PAID'?`<button class="btn2 green" onclick="pay(${o.id},'CASH')">💵 Cash received</button>
+ <button class="btn2 green" onclick="pay(${o.id},'UPI')">📱 UPI received</button>`:''}
+ <button class="btn2" onclick="invoice(${o.id})">🧾 Invoice</button>
+ <button class="btn2 amber" onclick="refund(${o.id},${o.total})">↩️ Refund</button>
+ <button class="btn2" onclick="ordSt(${o.id},'DONE')">Done</button>
+ <button class="btn2 red" onclick="ordSt(${o.id},'CANCELLED')">Cancel</button>
+ </div></div><b class="amount">${money(o.total)}</b></div>`;
+}
+function renderManager(v){
+ if(!S.is_staff)return pinGate(v,'💵 Cash / Manager');
+ const r=S.report||{};
+ v.innerHTML=partySwitch()+logoutBar()+`
+ <div class="card"><h2>Today's summary — ${esc(S.party.name)}</h2><div class="row">
+ <div><div class="mut">Net collection</div><div class="stat">${money(r.net)}</div></div>
+ <div><div class="mut">Refund</div><div class="stat">${money(r.refunded)}</div></div>
+ <div><div class="mut">Orders / Pending payment</div><div class="stat">${r.orders_count||0} / ${r.pending_count||0}</div></div>
+ </div><p class="mut">${(r.by_method||[]).map(m=>esc(m.method)+' '+esc(m.type)+': '+money(m.total)).join(' · ')}</p></div>
+ ${invoiceHtml}
+ <div class="card"><p class="mut">👁 Every payment, refund and cancel is visible to Admin in the audit log — with the reason.</p></div>
+ <div class="card"><h2>Orders</h2>${S.orders.map(o=>orderCard(o)).join('')||'<p class="mut">No orders</p>'}</div>
+ <div class="card"><h2>Payment / Refund history</h2>
+ ${(S.payments||[]).map(p=>`<div class="item"><div><b>${p.type==='REFUND'?'↩️ REFUND':'✅ PAY'} ${money(p.amount)}</b>
+  <span class="mut">${esc(p.method)} · Order #${p.order_id}${p.actor?' · '+esc(p.actor):''}</span>
+  ${p.reason?`<div class="mut">Reason: ${esc(p.reason)}</div>`:''}</div>
+  <span class="mut">${new Date(p.created).toLocaleTimeString('en-IN')}</span></div>`).join('')||'<p class="mut">Nothing yet</p>'}</div>`;
+}
+async function pay(id,m){const r=await api('/api/pay',{token,order_id:id,method:m});
+ if(!r.ok)toastErr(r.error);load();}
+async function refund(id,total){
+ const amt=prompt('Refund amount (₹)',total); if(amt===null)return;
+ const reason=prompt('Refund reason (required — Admin will see it)'); if(!reason||reason.trim().length<3)return toastErr('A reason is required — Admin will see it');
+ const r=await api('/api/refund',{token,order_id:id,amount:+amt,reason,method:'CASH'});
+ if(!r.ok)toastErr(r.error);load();}
+async function ordSt(id,st){let reason='';
+ if(st==='CANCELLED'){reason=prompt('Cancel reason (required — Admin will see it)');if(!reason||reason.trim().length<3)return toastErr('A reason is required — Admin will see it');}
+ const r=await api('/api/order-status',{token,order_id:id,status:st,reason});if(!r.ok)toastErr(r.error);load();}
+async function invoice(id){
+ const r=await api('/api/invoice?token='+encodeURIComponent(token)+'&order_id='+id);
+ if(!r.ok)return toastErr(r.error);
+ const o=r.order;
+ invoiceHtml=`<div class="card invoice"><div class="invhead"><img class="invlogo" src="logo.png" alt="Boho Farms logo"><div><h2>🧾 Invoice</h2><p class="mut"><b>Boho Farms &amp; Retreat</b></p><p class="mut">${esc(r.party.name)} · Ambamoliya, Indore</p></div></div>
+ <p class="mut">Token ${o.token} · ${esc(o.name)} ${o.table_no?'· Table '+esc(o.table_no):''} ·
+ ${new Date(o.created).toLocaleString('en-IN')}</p>
+ ${o.items.map(i=>`<div class="item"><span>${esc(i.name)} ×${i.qty}</span><b>${money(i.price*i.qty)}</b></div>`).join('')}
+ <div class="item total"><span><b>Total</b></span><b class="amount">${money(o.total)}</b></div>
+ <p class="mut">Payment: ${esc(o.pay_method)} · ${esc(o.pay_status)}</p>
+ ${(o.payments||[]).map(p=>`<p class="mut">${p.type} ${money(p.amount)} ${esc(p.method)}${p.actor?' · '+esc(p.actor):''} ${p.reason?'— '+esc(p.reason):''}</p>`).join('')}
+ <button class="btn2 noprint" onclick="window.print()">🖨 Print</button>
+ <button class="btn2 noprint" onclick="invoiceHtml='';render()">Close</button></div>`;
+ render(); window.scrollTo(0,0);
+}
+function renderAdmin(v){
+ if(!S.is_admin)return pinGate(v,'🛠 Admin (Admin PIN required)');
+ const p=S.party, r=S.report||{};
+ const base=location.origin;
+ v.innerHTML=partySwitch()+logoutBar()+securityCard()+`
+ <div class="card"><h2>🎉 Create New Party</h2>
+ <label>Party name</label><input id="npName" placeholder="e.g. Birthday Bash">
+ <label>Code (leave empty to auto-generate)</label><input id="npCode" placeholder="e.g. BDAY26">
+ <div class="row"><div><label>Theme (banner + colours)</label><select id="npTheme">${Object.keys(THEMES).map(t=>`<option value="${t}">${THEME_LABELS[t]||t}</option>`).join('')}</select></div>
+ <div><label>Payment mode</label><select id="npPay"><option value="1">Pay first, then token</option>
+ <option value="0">Order first, pay later</option></select></div></div>
+ <button class="btn" onclick="createParty()">Create Party</button></div>
+
+ <div class="card"><h2>⚙️ ${esc(p.name)} [${esc(p.code)}] — ${p.status}</h2>
+ <label>Name</label><input id="eName" value="${esc(p.name)}">
+ <div class="row"><div><label>Theme (banner + colours)</label><select id="eTheme">${Object.keys(THEMES).map(t=>
+  `<option value="${t}" ${t===p.theme?'selected':''}>${THEME_LABELS[t]||t}</option>`).join('')}</select></div>
+ <div><label>Payment mode</label><select id="ePay">
+  <option value="1" ${p.pay_first?'selected':''}>Pay first, then token</option>
+  <option value="0" ${!p.pay_first?'selected':''}>Order first, pay later</option></select></div></div>
+ <label>Custom banner / GIF link (optional)</label>
+ <input id="eBanner" value="${esc(p.banner||'')}" placeholder="Leave empty — theme banner will show automatically">
+ <p class="mut">Empty = banner by party theme (DJ party → DJ banner, Wedding → wedding banner). Fill a link only to override it.</p>
+ <label><input type="checkbox" id="eSelf" ${p.self_service?'checked':''} style="width:auto"> Self-service (show token, collect at counter)</label>
+ <button class="btn" onclick="saveParty()">Save</button>
+ <div>
+ <button class="btn2" onclick="copyLink('${base}/?p=${esc(p.code)}&tab=guest')">📋 Copy guest link</button>
+ <button class="btn2" onclick="copyLink('${base}/?p=${esc(p.code)}&tab=display')">📺 Copy display link</button>
+ <button class="btn2" onclick="copyLink('boho://party?host='+location.host+'&p=${esc(p.code)}&tab=guest')">📱 Copy app link (opens in app if installed)</button>
+ ${p.status==='OPEN'?`<button class="btn2 red" onclick="partyAct('close')">⛔ Close Party (stops ordering)</button>`
+  :`<button class="btn2 green" onclick="partyAct('open')">▶️ Reopen Party</button>`}
+ <button class="btn2 red" onclick="if(confirm('Delete this party and all its data?'))partyAct('delete')">🗑 Delete Party</button>
+ </div></div>
+
+ <div class="card"><h2>📊 Report</h2><div class="row">
+ <div><div class="mut">Net</div><div class="stat">${money(r.net)}</div></div>
+ <div><div class="mut">Collected</div><div class="stat">${money(r.collected)}</div></div>
+ <div><div class="mut">Refund</div><div class="stat">${money(r.refunded)}</div></div></div>
+ <p class="mut">Pending payment: <b>${money(r.pending_amount)}</b> (${r.pending_count||0} order) · Cancelled: ${r.cancelled_count||0} · Refunded orders: ${r.refunded_count||0}</p>
+ <p class="mut">By method: ${(r.by_method||[]).map(m=>esc(m.method)+' '+esc(m.type)+': '+money(m.total)).join(' · ')||'—'}</p>
+ <p class="mut">By department: ${(r.by_dept||[]).map(d=>esc(d.dept_name)+': '+money(d.total)+' ('+d.qty+' items)').join(' · ')||'—'}</p>
+ <button class="btn2" onclick="csv()">⬇️ Download orders CSV</button></div>
+
+ <div class="card"><h2>🏬 Departments</h2>
+ ${S.departments.map(d=>`<div class="item"><b>${esc(d.name)}</b>
+  <button class="btn2 red" onclick="delDept(${d.id})">Delete</button></div>`).join('')}
+ <div class="row"><input id="ndName" placeholder="New department (Bar / Kitchen…)">
+ <button class="btn2 green" onclick="addDept()">+ Add</button></div></div>
+
+ <div class="card"><h2>🍽 Menu</h2>
+ ${S.menu.map(m=>`<div class="item"><div><b>${esc(m.name)}</b> <span class="price">${money(m.price)}</span>
+  <div class="mut">${esc((S.departments.find(d=>d.id===m.dept_id)||{}).name||'')} · ${esc(m.descr||'')} ${m.available?'':'· ⛔ off'}</div></div>
+  <div><button class="btn2" onclick="toggleMenu(${m.id},${m.available?0:1})">${m.available?'Turn off':'Turn on'}</button>
+  <button class="btn2 red" onclick="delMenu(${m.id})">Delete</button></div></div>`).join('')}
+ <h3>New item</h3>
+ <input id="nmName" placeholder="Item name">
+ <div class="row"><input id="nmPrice" inputmode="numeric" placeholder="Price ₹">
+ <select id="nmDept">${S.departments.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+ <input id="nmDesc" placeholder="Short description (optional)">
+ <button class="btn" onclick="addMenu()">+ Add to menu</button></div>
+
+ ${invoiceHtml}
+ <div class="card"><h2>🧾 All Orders</h2>${S.orders.map(o=>orderCard(o,true)).join('')||'<p class="mut">No orders</p>'}</div>
+ ${adminDeep()}
+ <div class="card"><h2>🎭 Demo Data</h2><p class="mut">Reloads 4 demo parties; current party data will be removed (audit history is kept).</p>
+ <button class="btn2 amber" onclick="if(confirm('Are you sure? Current data will be removed'))dummy()">Load demo data</button></div>`;
+}
+let personQ='';
+function actorChip(a){return `<span class="chip ${a==='ADMIN'?'admin':a==='MANAGER'?'manager':'guest'}">${esc(a||'')}</span>`;}
+function adminDeep(){
+ const persons=(S.persons||[]).filter(per=>!personQ||
+  (per.name+' '+per.phone).toLowerCase().includes(personQ.toLowerCase()));
+ const rc=S.refunds_cancels||[], audit=S.audit||[];
+ return `
+ <div class="card"><h2>👥 Per-Person Summary (Deep)</h2>
+ <p class="mut">Who paid how much, what they ordered, what is pending — tap a name; invoice is here too.</p>
+ <input placeholder="Search by name or phone…" value="${esc(personQ)}"
+  oninput="personQ=this.value;const v=document.getElementById('personsBox');if(v)v.innerHTML=personsHtml()">
+ <div id="personsBox">${personsHtml()}</div></div>
+
+ <div class="card"><h2>↩️ Refunds / Cancels — Admin View</h2>
+ ${rc.length?rc.map(a=>`<div class="auditRow"><span class="chip bad">${esc(a.action)}</span> ${actorChip(a.actor)}
+  <b>${money(a.amount)}</b> <span class="mut">${esc(a.details||'')}</span>
+  ${a.reason?`<div class="mut">Reason: ${esc(a.reason)}</div>`:''}
+  <div class="mut">${new Date(a.created).toLocaleString('en-IN')}</div></div>`).join('')
+  :'<p class="mut">No refunds or cancels 🎉</p>'}</div>
+
+ <div class="card"><h2>📜 Audit Log — Every Action</h2>
+ <p class="mut">Everything the manager, admin or guest does appears here with time. Nothing can be hidden.</p>
+ ${audit.length?audit.map(a=>`<div class="auditRow">${actorChip(a.actor)}
+  <span class="chip ${a.action==='REFUND'||a.action==='CANCEL'?'bad':''}">${esc(a.action)}</span>
+  ${a.amount?`<b>${money(a.amount)}</b>`:''} <span class="mut">${esc(a.details||'')}</span>
+  ${a.reason?`<div class="mut">Reason: ${esc(a.reason)}</div>`:''}
+  <div class="mut">${new Date(a.created).toLocaleString('en-IN')}</div></div>`).join('')
+  :'<p class="mut">No actions recorded yet</p>'}</div>`;
+}
+function personsHtml(){
+ const persons=(S.persons||[]).filter(per=>!personQ||
+  (per.name+' '+per.phone).toLowerCase().includes(personQ.toLowerCase()));
+ if(!persons.length)return '<p class="mut">No person found</p>';
+ return persons.map(per=>`<details><summary><b>${esc(per.name)}</b>
+  <span class="mut">${esc(per.phone||'')} ${(per.tables||[]).length?'· Table '+per.tables.map(esc).join(', '):''}</span><br>
+  <span class="chip paid">Paid: ${money(per.net_paid)}</span>
+  ${per.pending_amount?`<span class="chip pend">Pending: ${money(per.pending_amount)}</span>`:''}
+  ${per.refunded?`<span class="chip bad">Refund: ${money(per.refunded)}</span>`:''}
+  <span class="chip">${per.orders_count} order</span>
+  <span class="mut">Total ordered: ${money(per.ordered_total)}</span></summary>
+  ${per.orders.map(o=>`<div class="item" style="align-items:flex-start"><div>
+   <b>Token ${o.token}</b> <span class="chip ${o.status==='READY'?'ready':o.status==='PREPARING'?'prep':o.status==='CANCELLED'?'bad':''}">${o.status}</span>
+   <span class="chip ${o.pay_status==='PAID'?'paid':o.pay_status==='REFUNDED'?'bad':'pend'}">${o.pay_status}</span>
+   <div class="mut">${new Date(o.created).toLocaleString('en-IN')} ${o.table_no?'· Table '+esc(o.table_no):''} · ${esc(o.pay_method)}</div>
+   <div class="mut">${o.items.map(i=>esc(i.name)+' ×'+i.qty+' = '+money(i.price*i.qty)+' ('+esc(i.dept_name)+')').join('<br>')}</div>
+   <div class="mut">Paid: ${money(o.net_paid)}${o.refunded_amount?' (refunded '+money(o.refunded_amount)+')':''}</div>
+   <button class="btn2" onclick="invoice(${o.id})">🧾 Invoice</button>
+   </div><b class="amount">${money(o.total)}</b></div>`).join('')}
+ </details>`).join('');
+}
+function copyLink(u){navigator.clipboard&&navigator.clipboard.writeText(u);toast('📋 Link copied',u,'📋');}
+async function createParty(){const r=await api('/api/admin/party',{token,action:'create',
+ name:$('#npName').value||'New Party',code:$('#npCode').value,theme:$('#npTheme').value,
+ pay_first:+$('#npPay').value,self_service:1});
+ if(!r.ok)return toastErr(r.error);code=r.code;toast('✅ Party created! Code: '+r.code,'Share this code / link with guests.','🎉',9000);load();}
+async function saveParty(){const r=await api('/api/admin/party',{token,action:'update',id:S.party.id,
+ name:$('#eName').value,theme:$('#eTheme').value,banner:$('#eBanner').value,
+ pay_first:+$('#ePay').value,self_service:$('#eSelf').checked?1:0});
+ if(!r.ok)toastErr(r.error);load();}
+async function partyAct(a){const r=await api('/api/admin/party',{token,action:a,id:S.party.id});
+ if(!r.ok)toastErr(r.error);if(a==='delete')code='';load();}
+async function addDept(){const r=await api('/api/admin/dept',{token,action:'add',party_id:S.party.id,name:$('#ndName').value});
+ if(!r.ok)toastErr(r.error);load();}
+async function delDept(id){const r=await api('/api/admin/dept',{token,action:'delete',id});
+ if(!r.ok)toastErr(r.error);load();}
+async function addMenu(){const r=await api('/api/admin/menu',{token,action:'add',party_id:S.party.id,
+ dept_id:+$('#nmDept').value,name:$('#nmName').value,price:+$('#nmPrice').value,descr:$('#nmDesc').value});
+ if(!r.ok)toastErr(r.error);load();}
+async function delMenu(id){const r=await api('/api/admin/menu',{token,action:'delete',id});
+ if(!r.ok)toastErr(r.error);load();}
+async function toggleMenu(id,av){const m=S.menu.find(x=>x.id===id);
+ const r=await api('/api/admin/menu',{token,action:'update',id,name:m.name,price:m.price,
+  descr:m.descr,available:av,dept_id:m.dept_id});if(!r.ok)toastErr(r.error);load();}
+async function dummy(){const r=await api('/api/admin/dummy',{token});if(!r.ok)toastErr(r.error);code='BOHO26';load();}
+function csv(){
+ let rows=[['Token','Name','Phone','Table','Total','PayMethod','PayStatus','Status','Items','Time']];
+ for(const o of S.orders)rows.push([o.token,o.name,o.phone,o.table_no,o.total,o.pay_method,o.pay_status,o.status,
+  o.items.map(i=>i.name+' x'+i.qty).join('; '),new Date(o.created).toLocaleString('en-IN')]);
+ const txt=rows.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));
+ a.download=S.party.code+'-orders.csv';a.click();
+}
+load(); setInterval(()=>load(true),3000);
+</script></body></html>
